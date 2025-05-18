@@ -1,5 +1,6 @@
 ﻿using System;
 using Content.Features.LootModule.Scripts;
+using Content.Features.StorageModule.Scripts;
 using UnityEngine;
 
 namespace Content.Features.AIModule.Scripts.Entity.EntityBehaviours {
@@ -24,7 +25,7 @@ namespace Content.Features.AIModule.Scripts.Entity.EntityBehaviours {
         }
 
         public void Process() {
-            if(IsNearTheTarget())
+            if(IsNearTheTarget() && IsLootCanBeCollected())
                 CollectLoot();
             else
                 MoveToTarget();
@@ -41,7 +42,11 @@ namespace Content.Features.AIModule.Scripts.Entity.EntityBehaviours {
         private bool IsNearTheTarget() =>
             Vector3.Distance(_entityContext.EntityDamageable.Position, _loot.transform.position) <= _entityContext.EntityData.InteractDistance;
 
-        private void CollectLoot() {
+        private bool IsLootCanBeCollected() => 
+            _lootService.IsLootCollected(_loot, _entityContext.Storage);
+        
+        private void CollectLoot()
+        {
             _lootService.CollectLoot(_loot, _entityContext.Storage);
             _loot.DestroyLoot();
             StopMoving();
