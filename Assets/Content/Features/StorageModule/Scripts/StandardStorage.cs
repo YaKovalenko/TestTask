@@ -2,43 +2,66 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Content.Features.StorageModule.Scripts {
-    public class StandardStorage : IStorage {
+namespace Content.Features.StorageModule.Scripts
+{
+    public class StandardStorage : IStorage
+    {
         private List<Item> _items = new List<Item>();
+        
+        private float _maxWeight;
+
+        public float MaxWeight => _maxWeight;
+        public float CurrentWeight => _items.Sum(i => i.Weight);
 
         public event Action<Item> OnItemAdded;
         public event Action<Item> OnItemRemoved;
 
+        public StandardStorage(float maxWeight)
+        {
+            _maxWeight = maxWeight;
+        }
+
         public List<Item> GetAllItems() =>
             _items.ToList();
 
-        public void AddItem(Item item) {
-            if(_items.Contains(item))
+        public bool CanAdd(Item item) =>
+            CurrentWeight + item.Weight <= MaxWeight;
+
+        public void AddItem(Item item)
+        {
+            if (_items.Contains(item))
                 return;
-        
+            
+            if(!CanAdd(item))
+                return;
+
             _items.Add(item);
             OnItemAdded?.Invoke(item);
         }
 
-        public void AddItems(List<Item> items) {
+        public void AddItems(List<Item> items)
+        {
             foreach (Item item in items)
                 AddItem(item);
         }
 
-        public void RemoveItem(Item item) {
-            if(_items.Contains(item) is false)
+        public void RemoveItem(Item item)
+        {
+            if (_items.Contains(item) is false)
                 return;
 
             _items.Remove(item);
             OnItemRemoved?.Invoke(item);
         }
 
-        public void RemoveItems(List<Item> items) {
+        public void RemoveItems(List<Item> items)
+        {
             foreach (Item item in items)
                 RemoveItem(item);
         }
 
-        public void RemoveAllItems() {
+        public void RemoveAllItems()
+        {
             foreach (Item item in _items)
                 RemoveItem(item);
         }
