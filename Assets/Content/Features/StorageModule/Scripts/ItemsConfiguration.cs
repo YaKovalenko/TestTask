@@ -13,5 +13,10 @@ namespace Content.Features.StorageModule.Scripts {
             ItemConfiguration itemConfiguration = _configurations.FirstOrDefault(map => map.ItemType == itemType);
             return itemConfiguration ?? _defaultVisual;
         }
+        
+        public ItemConfiguration GetItemConfiguration(string itemName) {
+            ItemConfiguration itemConfiguration = _configurations.FirstOrDefault(map => map.Name == itemName);
+            return itemConfiguration ?? _defaultVisual;
+        }
     }
 }

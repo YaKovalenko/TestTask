@@ -1,0 +1,54 @@
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Serialization;
+using UnityEngine.UI;
+
+namespace Content.Features.StorageModule
+{
+    public class PlayerStatsView : MonoBehaviour
+    {
+        [SerializeField] private Slider _hpSlider;
+        [SerializeField] private TextMeshProUGUI _inventoryWeightText;
+        [SerializeField] private TextMeshProUGUI _coinsText;
+        
+        [SerializeField] private Transform _container;
+        [SerializeField] private InventoryItemView _itemPrefab;
+
+        private readonly List<InventoryItemView> _activeItems = new();
+
+        public void SetInventoryItems(List<InventoryItemViewData> items)
+        {
+            foreach (var view in _activeItems)
+                Destroy(view.gameObject);
+            _activeItems.Clear();
+
+            foreach (var data in items)
+            {
+                var view = Instantiate(_itemPrefab, _container);
+                view.SetData(data.Icon, data.Count, data.Weight);
+                _activeItems.Add(view);
+            }
+        }
+        
+        public void SetInventoryWeight(float current, float max)
+        {
+            _inventoryWeightText.text = $"{current:0.##} / {max:0.##} кг";
+        }
+        
+        public void SetHP(float current, float max)
+        {
+            _hpSlider.value = max > 0 ? current / max : 0;
+        }
+
+        public void SetItemsCount(int count)
+        {
+            _inventoryWeightText.text = $"Items: {count}";
+        }
+
+        public void SetCoins(int count)
+        {
+            _coinsText.text = $"Coins: {count}";
+        }
+    }
+}

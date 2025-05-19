@@ -21,6 +21,9 @@ namespace Content.Features.StorageModule.Scripts {
             Container.Bind<PlayerInventoryModel>()
                 .AsSingle()
                 .NonLazy();
+            
+            Container.Bind<PlayerHealthModel>().AsSingle().WithArguments(100f);
+            Container.Bind<PlayerCurrencyModel>().AsSingle();
         }
     }
 }
