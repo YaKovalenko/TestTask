@@ -1,11 +1,21 @@
 ﻿using System;
 using Content.Features.ShopModule.Scripts;
+using Content.Features.StorageModule;
 using UnityEngine;
+using Zenject;
 
 namespace Content.Features.AIModule.Scripts.Entity.EntityBehaviours {
     public class SellItemsEntityBehaviour : IEntityBehaviour {
         private EntityContext _entityContext;
         private Trader _trader;
+        
+        private PlayerCurrencyModel _playerCurrencyModel;
+
+        [Inject]
+        public void InjectDependencies(PlayerCurrencyModel playerCurrencyModel)
+        {
+            _playerCurrencyModel = playerCurrencyModel;
+        }
         
         public event Action OnBehaviorEnd;
         public void InitContext(EntityContext entityContext) =>
@@ -36,7 +46,8 @@ namespace Content.Features.AIModule.Scripts.Entity.EntityBehaviours {
             Vector3.Distance(_entityContext.EntityDamageable.Position, _trader.transform.position) <= _entityContext.EntityData.InteractDistance;
 
         private void SellItems() {
-            _trader.SellAllItemsFromStorage(_entityContext.Storage);
+            var coins = _trader.SellAllItemsFromStorage(_entityContext.Storage);
+            _playerCurrencyModel.AddCoins(coins);
             StopMoving();
             OnBehaviorEnd?.Invoke();
         }
