@@ -1,5 +1,6 @@
 ﻿using Content.Features.AIModule.Scripts.Entity.EntityBehaviours;
 using Content.Features.DamageablesModule.Scripts;
+using Content.Features.StorageModule;
 using Content.Features.StorageModule.Scripts;
 using UnityEngine;
 using Zenject;
@@ -14,12 +15,17 @@ namespace Content.Features.AIModule.Scripts.Entity {
         private IEntityDataService _entityDataService;
         private IStorageFactory _storageFactory;
         private IEntityBehaviourFactory _entityBehaviourFactory;
+        private PlayerInventoryModel _playerInventoryModel;
+        
+        public EntityContext EntityContext => _entityContext;
 
         [Inject]
-        public void InjectDependencies(IEntityDataService entityDataService, IStorageFactory storageFactory, IEntityBehaviourFactory entityBehaviourFactory) {
+        public void InjectDependencies(IEntityDataService entityDataService, IStorageFactory storageFactory, IEntityBehaviourFactory entityBehaviourFactory,
+            PlayerInventoryModel playerInventoryModel) {
             _entityBehaviourFactory = entityBehaviourFactory;
             _storageFactory = storageFactory;
             _entityDataService = entityDataService;
+            _playerInventoryModel = playerInventoryModel;
         }
 
         private void Start() {
@@ -29,6 +35,11 @@ namespace Content.Features.AIModule.Scripts.Entity {
             _entityContext.EntityDamageable.SetHealth(_entityContext.EntityData.StartHealth);
             _entityContext.Storage = _storageFactory.GetStorage();
             
+            if (_entityType == EntityType.Player)
+                _entityContext.Storage = _playerInventoryModel.Storage;
+            else
+                _entityContext.Storage = _storageFactory.GetStorage();
+
             SetDefaultBehaviour();
         }
 

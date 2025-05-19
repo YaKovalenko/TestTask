@@ -17,6 +17,10 @@ namespace Content.Features.StorageModule.Scripts {
             Container.Bind<IStorageFactory>()
                 .To<StorageFactory>()
                 .AsSingle();
+            
+            Container.Bind<PlayerInventoryModel>()
+                .AsSingle()
+                .NonLazy();
         }
     }
 }
