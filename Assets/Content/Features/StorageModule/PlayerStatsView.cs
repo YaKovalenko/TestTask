@@ -8,7 +8,7 @@ namespace Content.Features.StorageModule
 {
     public class PlayerStatsView : MonoBehaviour
     {
-        [SerializeField] private Slider _hpSlider;
+        [SerializeField] private Image _health;
         [SerializeField] private TextMeshProUGUI _inventoryWeightText;
         [SerializeField] private TextMeshProUGUI _coinsText;
         
@@ -36,9 +36,9 @@ namespace Content.Features.StorageModule
             _inventoryWeightText.text = $"{current:0.##} / {max:0.##} кг";
         }
         
-        public void SetHP(float current, float max)
+        public void SetHealth(float current, float max)
         {
-            _hpSlider.value = max > 0 ? current / max : 0;
+            _health.fillAmount = max > 0 ? Mathf.Clamp01(current / max) : 0f;
         }
 
         public void SetItemsCount(int count)

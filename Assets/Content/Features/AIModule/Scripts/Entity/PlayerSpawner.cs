@@ -1,4 +1,5 @@
 ﻿using Content.Features.AIModule.Scripts.Entity;
+using Content.Features.DamageablesModule.Scripts;
 using Content.Features.PrefabSpawner;
 using Content.Features.StorageModule;
 using Global.Scripts.Generated;
@@ -12,19 +13,23 @@ namespace Content.Features.LootModule.Scripts
         private IPrefabsFactory _prefabsFactory;
         private PlayerEntityModel _playerEntityModel;
         private PlayerInventoryModel _playerInventoryModel;
+        private PlayerHealthModel _playerHealthModel;
 
         [Inject]
         public void InjectDependencies(IPrefabsFactory prefabsFactory, PlayerEntityModel playerEntityModel,
-            PlayerInventoryModel playerInventoryModel)
+            PlayerInventoryModel playerInventoryModel, PlayerHealthModel playerHealthModel)
         {
             _playerEntityModel = playerEntityModel;
             _prefabsFactory = prefabsFactory;
             _playerInventoryModel = playerInventoryModel;
+            _playerHealthModel = playerHealthModel;
         }
 
         private void Start()
         {
             GameObject playerPrefab = _prefabsFactory.Create(Address.Prefabs.Player, transform.position);
+            var damageable = playerPrefab.GetComponent<MonoDamageable>();
+            damageable.SetHealth(_playerHealthModel.CurrentHP);
             playerPrefab.transform.position = transform.position;
 
             var monoEntity = playerPrefab.GetComponent<MonoEntity>();

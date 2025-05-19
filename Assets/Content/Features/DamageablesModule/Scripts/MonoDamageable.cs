@@ -8,7 +8,8 @@ namespace Content.Features.DamageablesModule.Scripts {
         [SerializeField] private float _health;
         [SerializeField] private DamageableType _damageableType;
         [SerializeField] private AttackInteractable _attackInteractable;
-    
+        private float _lastDamage;
+
         public Vector3 Position =>
             transform.position;
         public DamageableType DamageableType =>
@@ -17,11 +18,16 @@ namespace Content.Features.DamageablesModule.Scripts {
             _health > 0;
         public AttackInteractable Interactable =>
             _attackInteractable;
+        
+        public float LastDamage =>
+            _lastDamage;
 
         public event Action OnDamaged;
         public event Action OnKilled;
 
-        public void Damage(float damage) {
+        public void Damage(float damage)
+        {
+            _lastDamage = damage;
             _health -= damage;
             OnDamaged?.Invoke();
 

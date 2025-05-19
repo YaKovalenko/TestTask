@@ -93,7 +93,7 @@ namespace Content.Features.StorageModule
 
         private void UpdateHP()
         {
-            _view.SetHP(_healthModel.CurrentHP, _healthModel.MaxHP);
+            _view.SetHealth(_healthModel.CurrentHP, _healthModel.MaxHP);
         }
 
         private void UpdateCoins()
