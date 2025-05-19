@@ -6,7 +6,6 @@ using Zenject;
 
 namespace Content.Features.StorageModule
 {
-    [RequireComponent(typeof(Canvas))]
     public class ViewSpawner : MonoBehaviour
     {
         private IPrefabsFactory _prefabsFactory;
