@@ -40,6 +40,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fb841503a6d013b4c8b8a12e2874c818
+    m_Address: PlayerStatsView
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ffc416e34bfef9744976ee9bc9d68502
     m_Address: Seller
     m_ReadOnly: 0
