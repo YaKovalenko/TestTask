@@ -15,7 +15,7 @@ namespace Content.Features.StorageModule
         private PlayerCurrencyModel _playerCurrencyModel;
 
         private PlayerStatsPresenter _playerStatsPresenter;
-        private GameObject _playerStatsView;
+        private PlayerStatsView _playerStatsView;
         private ItemsConfiguration _itemConfiguration;
         private IInputListener _inputListener;
 
@@ -34,15 +34,11 @@ namespace Content.Features.StorageModule
 
         private void Start()
         {
-            var canvas = FindObjectOfType<Canvas>();
-
-            _playerStatsView = _prefabsFactory.Create(PrefabNames.PlayerStatsView);
-            _playerStatsView.transform.SetParent(canvas.transform, false);
-
-            var statsView = _playerStatsView.GetComponent<PlayerStatsView>();
+            _playerStatsView = _prefabsFactory.Create(PrefabNames.PlayerStatsView).GetComponent<PlayerStatsView>();
+            //var statsView = _playerStatsView.GetComponent<PlayerStatsView>();
 
             _playerStatsPresenter = new PlayerStatsPresenter(
-                statsView,
+                _playerStatsView,
                 _playerInventoryModel,
                 _playerHealthModel,
                 _playerCurrencyModel,
@@ -52,9 +48,7 @@ namespace Content.Features.StorageModule
 
         private void OnDestroy()
         {
-            _playerStatsPresenter?.Dispose();
-            if (_playerStatsView != null)
-                Destroy(_playerStatsView);
+            _playerStatsPresenter.Dispose();
         }
     }
 }
