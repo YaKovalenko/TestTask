@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Content.Features.StorageModule
+namespace Content.Features.PlayerStatsModule.Scripts
 {
     public class PlayerStatsView : MonoBehaviour
     {

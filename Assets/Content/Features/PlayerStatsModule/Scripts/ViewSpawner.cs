@@ -5,7 +5,7 @@ using Core.InputModule;
 using UnityEngine;
 using Zenject;
 
-namespace Content.Features.StorageModule
+namespace Content.Features.PlayerStatsModule.Scripts
 {
     public class ViewSpawner : MonoBehaviour
     {
@@ -35,7 +35,6 @@ namespace Content.Features.StorageModule
         private void Start()
         {
             _playerStatsView = _prefabsFactory.Create(PrefabNames.PlayerStatsView).GetComponent<PlayerStatsView>();
-            //var statsView = _playerStatsView.GetComponent<PlayerStatsView>();
 
             _playerStatsPresenter = new PlayerStatsPresenter(
                 _playerStatsView,
@@ -46,9 +45,7 @@ namespace Content.Features.StorageModule
             );
         }
 
-        private void OnDestroy()
-        {
+        private void OnDestroy() => 
             _playerStatsPresenter.Dispose();
-        }
     }
 }

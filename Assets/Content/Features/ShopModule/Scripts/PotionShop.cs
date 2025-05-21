@@ -1,3 +1,4 @@
+using Content.Features.PlayerStatsModule.Scripts;
 using Content.Features.StorageModule;
 using Content.Features.StorageModule.Scripts;
 using UnityEngine;

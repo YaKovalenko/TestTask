@@ -3,7 +3,7 @@ using System.Linq;
 using Content.Features.StorageModule.Scripts;
 using Core.InputModule;
 
-namespace Content.Features.StorageModule
+namespace Content.Features.PlayerStatsModule.Scripts
 {
     public struct InventoryItemViewData
     {

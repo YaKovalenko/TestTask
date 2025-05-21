@@ -1,6 +1,6 @@
 using System;
 
-namespace Content.Features.StorageModule
+namespace Content.Features.PlayerStatsModule.Scripts
 {
     public class PlayerCurrencyModel
     {

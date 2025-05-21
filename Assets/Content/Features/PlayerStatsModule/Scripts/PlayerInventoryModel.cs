@@ -1,7 +1,7 @@
 using System.Linq;
 using Content.Features.StorageModule.Scripts;
 
-namespace Content.Features.StorageModule
+namespace Content.Features.PlayerStatsModule.Scripts
 {
     public class PlayerInventoryModel
     {

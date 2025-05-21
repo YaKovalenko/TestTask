@@ -1,4 +1,5 @@
 ﻿using Content.Features.DamageablesModule.Scripts;
+using Content.Features.PlayerStatsModule.Scripts;
 using Content.Features.PrefabSpawner.Scripts;
 using Content.Features.StorageModule;
 using Content.Global.Scripts.Generated;

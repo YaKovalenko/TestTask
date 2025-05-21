@@ -1,4 +1,5 @@
 ﻿using System;
+using Content.Features.PlayerStatsModule.Scripts;
 using Content.Features.ShopModule.Scripts;
 using Content.Features.StorageModule;
 using UnityEngine;

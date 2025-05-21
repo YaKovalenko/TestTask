@@ -2,7 +2,7 @@ using Content.Features.DamageablesModule.Scripts;
 using UnityEngine;
 using Zenject;
 
-namespace Content.Features.StorageModule
+namespace Content.Features.PlayerStatsModule.Scripts
 {
     [RequireComponent(typeof(MonoDamageable))]
     public class PlayerDamageSyncAdapter : MonoBehaviour

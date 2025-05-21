@@ -1,4 +1,5 @@
-﻿using Content.Global.Scripts.Generated;
+﻿using Content.Features.PlayerStatsModule.Scripts;
+using Content.Global.Scripts.Generated;
 using Core.AssetLoaderModule.Core.Scripts;
 using Zenject;
 
