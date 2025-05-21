@@ -1,12 +1,11 @@
-﻿using Content.Features.AIModule.Scripts.Entity;
-using Content.Features.DamageablesModule.Scripts;
-using Content.Features.PrefabSpawner;
+﻿using Content.Features.DamageablesModule.Scripts;
+using Content.Features.PrefabSpawner.Scripts;
 using Content.Features.StorageModule;
-using Global.Scripts.Generated;
+using Content.Global.Scripts.Generated;
 using UnityEngine;
 using Zenject;
 
-namespace Content.Features.LootModule.Scripts
+namespace Content.Features.AIModule.Scripts.Entity
 {
     public class PlayerSpawner : MonoBehaviour
     {

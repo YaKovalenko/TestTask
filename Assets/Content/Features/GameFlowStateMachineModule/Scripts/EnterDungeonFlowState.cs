@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
+using Content.Global.Scripts.Generated;
 using Core.SceneLoaderServiceModule.Scripts;
-using Global.Scripts.Generated;
 
 namespace Content.Features.GameFlowStateMachineModule.Scripts {
     public class EnterDungeonFlowState : GameFlowStateBase {

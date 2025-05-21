@@ -1,5 +1,5 @@
-﻿using Core.AssetLoaderModule.Core.Scripts;
-using Global.Scripts.Generated;
+﻿using Content.Global.Scripts.Generated;
+using Core.AssetLoaderModule.Core.Scripts;
 using Zenject;
 
 namespace Content.Features.StorageModule.Scripts {

@@ -1,5 +1,6 @@
 using Content.Features.PrefabSpawner;
-using Global.Scripts.Generated;
+using Content.Features.PrefabSpawner.Scripts;
+using Content.Global.Scripts.Generated;
 using UnityEngine;
 using Zenject;
 

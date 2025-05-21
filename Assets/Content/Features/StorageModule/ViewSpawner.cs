@@ -1,7 +1,8 @@
 using Content.Features.PrefabSpawner;
+using Content.Features.PrefabSpawner.Scripts;
 using Content.Features.StorageModule.Scripts;
+using Content.Global.Scripts.Generated;
 using Core.InputModule;
-using Global.Scripts.Generated;
 using UnityEngine;
 using Zenject;
 

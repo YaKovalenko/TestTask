@@ -1,4 +1,4 @@
-namespace Global.Scripts.Generated { 
+namespace Content.Global.Scripts.Generated { 
     public static class SceneInBuild { 
         public const System.String BootstrapScene = "BootstrapScene"; 
         public const System.String GlobalScene = "GlobalScene"; 

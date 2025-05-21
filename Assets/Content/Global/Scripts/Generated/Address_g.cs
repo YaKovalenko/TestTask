@@ -1,6 +1,6 @@
-using System.Collections.Generic; 
+using System.Collections.Generic;
 
-namespace Global.Scripts.Generated { 
+namespace Content.Global.Scripts.Generated { 
     public static class Address { 
         public static List<string> AllKeys = new() {
             "InteractConfiguration",

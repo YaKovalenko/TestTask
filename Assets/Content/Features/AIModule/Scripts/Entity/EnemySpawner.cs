@@ -1,9 +1,9 @@
-﻿using Content.Features.PrefabSpawner;
-using Global.Scripts.Generated;
+﻿using Content.Features.PrefabSpawner.Scripts;
+using Content.Global.Scripts.Generated;
 using UnityEngine;
 using Zenject;
 
-namespace Content.Features.LootModule.Scripts {
+namespace Content.Features.AIModule.Scripts.Entity {
     public class EnemySpawner : MonoBehaviour {
         private IPrefabsFactory _prefabsFactory;
 

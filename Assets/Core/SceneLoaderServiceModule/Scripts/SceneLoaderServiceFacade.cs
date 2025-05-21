@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using Content.Global.Scripts.Generated;
 using Cysharp.Threading.Tasks;
-using Global.Scripts.Generated;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 

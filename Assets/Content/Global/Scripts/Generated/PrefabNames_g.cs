@@ -1,4 +1,4 @@
-namespace Global.Scripts.Generated { 
+namespace Content.Global.Scripts.Generated { 
     public static class PrefabNames { 
         public const System.String Player = "Player"; 
         public const System.String Potion = "Potion"; 

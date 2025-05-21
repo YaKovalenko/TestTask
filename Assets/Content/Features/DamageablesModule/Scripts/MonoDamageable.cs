@@ -1,6 +1,7 @@
 ﻿using System;
 using Content.Features.AIModule.Scripts;
 using Content.Features.InteractionModule;
+using Content.Features.InteractionModule.Scripts;
 using UnityEngine;
 
 namespace Content.Features.DamageablesModule.Scripts {

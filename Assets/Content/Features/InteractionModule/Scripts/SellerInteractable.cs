@@ -2,10 +2,9 @@ using Content.Features.AIModule.Scripts.Entity;
 using Content.Features.AIModule.Scripts.Entity.EntityBehaviours;
 using Content.Features.ShopModule.Scripts;
 using UnityEngine;
-using UnityEngine.Serialization;
 using Zenject;
 
-namespace Content.Features.InteractionModule
+namespace Content.Features.InteractionModule.Scripts
 {
     [RequireComponent(typeof(PotionShop))]
     public class SellerInteractable : MonoBehaviour, IInteractable
