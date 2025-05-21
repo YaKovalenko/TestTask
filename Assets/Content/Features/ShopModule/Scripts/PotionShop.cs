@@ -29,11 +29,11 @@ namespace Content.Features.ShopModule.Scripts
         {
             var potion = _itemFactory.GetItem(potionType);
             
-            if (_playerCurrency.Coins <= potionPrice || !_playerInventory.Storage.CanAdd(potion))
+            if (_playerCurrency.CoinsCurrency <= potionPrice || !_playerInventory.PlayerStorage.CanAdd(potion))
                 return;
 
             _playerCurrency.SpendCoins(potionPrice);
-            _playerInventory.Storage.AddItem(potion);
+            _playerInventory.PlayerStorage.AddItem(potion);
         }
     }
 }

@@ -5,21 +5,23 @@ namespace Content.Features.PlayerStatsModule.Scripts
 {
     public class PlayerInventoryModel
     {
-        public IStorage Storage { get; }
-
+        private IStorage _playerStorage;
+        
+        public IStorage PlayerStorage => _playerStorage;
+        
         public PlayerInventoryModel(IStorageFactory storageFactory) => 
-            Storage = storageFactory.GetStorage();
+            _playerStorage = storageFactory.GetStorage();
 
         public bool TryUseHealPotion(out float healAmount)
         {
-            var item = Storage.GetAllItems().FirstOrDefault(i => i.ItemType == ItemType.Potion);
+            var item = _playerStorage.GetAllItems().FirstOrDefault(i => i.ItemType == ItemType.Potion);
             if (item == null)
             {
                 healAmount = 0;
                 return false;
             }
 
-            Storage.RemoveItem(item);
+            _playerStorage.RemoveItem(item);
             healAmount = 100;
             return true;
         }

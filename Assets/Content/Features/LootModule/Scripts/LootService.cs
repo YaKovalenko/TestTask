@@ -18,7 +18,6 @@ namespace Content.Features.LootModule.Scripts
                 
                 if(storage.CanAdd(item))
                 {
-                    Debug.Log($"Pick up: {itemType}");     
                     storage.AddItem(item);
                 }
                 else Debug.Log($"Not enough space to pick up: {itemType}");                
@@ -36,8 +35,7 @@ namespace Content.Features.LootModule.Scripts
                 {
                     return true;
                 }
-            } 
-            Debug.Log($"Not enough space to pick up");     
+            }  
             return false;
         }
     }

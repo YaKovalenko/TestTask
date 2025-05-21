@@ -29,13 +29,13 @@ namespace Content.Features.AIModule.Scripts.Entity
         {
             GameObject playerPrefab = _prefabsFactory.Create(Address.Prefabs.Player, transform.position);
             var damageable = playerPrefab.GetComponent<MonoDamageable>();
-            damageable.SetHealth(_playerHealthModel.CurrentHP);
+            damageable.SetHealth(_playerHealthModel.Health);
             playerPrefab.transform.position = transform.position;
 
             var monoEntity = playerPrefab.GetComponent<MonoEntity>();
 
             if (monoEntity != null)
-                monoEntity.EntityContext.Storage = _playerInventoryModel.Storage;
+                monoEntity.EntityContext.Storage = _playerInventoryModel.PlayerStorage;
 
             var playerEntity = playerPrefab.GetComponent<IEntity>();
             _playerEntityModel.PlayerEntity = playerEntity;

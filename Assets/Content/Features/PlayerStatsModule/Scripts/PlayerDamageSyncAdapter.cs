@@ -7,7 +7,9 @@ namespace Content.Features.PlayerStatsModule.Scripts
     [RequireComponent(typeof(MonoDamageable))]
     public class PlayerDamageSyncAdapter : MonoBehaviour
     {
+        [SerializeField] 
         private MonoDamageable _damageable;
+        
         private PlayerHealthModel _healthModel;
 
         [Inject]
@@ -16,26 +18,28 @@ namespace Content.Features.PlayerStatsModule.Scripts
 
         private void Awake()
         {
-            _damageable = GetComponent<MonoDamageable>();
-            _damageable.SetHealth(_healthModel.CurrentHP);
+            _damageable.SetHealth(_healthModel.Health);
 
-            _healthModel.OnHPChanged += OnHPChanged;
+            _healthModel.OnHealthChanged += OnHealthChanged;
             _damageable.OnDamaged += OnDamaged;
         }
 
         private void OnDestroy()
         {
-            if (_healthModel != null)
-                _healthModel.OnHPChanged -= OnHPChanged;
-
-            if (_damageable != null)
-                _damageable.OnDamaged -= OnDamaged;
+            _healthModel.OnHealthChanged -= OnHealthChanged;
+            _damageable.OnDamaged -= OnDamaged;
         }
 
-        private void OnHPChanged(float current, float max) =>
+        private void OnHealthChanged(float current, float max) =>
             _damageable.SetHealth(current);
 
         private void OnDamaged(float damage) =>
             _healthModel.Damage(damage);
+
+        private void OnValidate()
+        {
+            if (_damageable == null)
+                _damageable = GetComponent<MonoDamageable>();
+        }
     }
 }

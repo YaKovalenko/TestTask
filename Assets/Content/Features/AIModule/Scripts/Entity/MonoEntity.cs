@@ -42,7 +42,7 @@ namespace Content.Features.AIModule.Scripts.Entity
             _entityContext.Storage = _storageFactory.GetStorage();
 
             if (_entityType == EntityType.Player)
-                _entityContext.Storage = _playerInventoryModel.Storage;
+                _entityContext.Storage = _playerInventoryModel.PlayerStorage;
             else
                 _entityContext.Storage = _storageFactory.GetStorage();
 

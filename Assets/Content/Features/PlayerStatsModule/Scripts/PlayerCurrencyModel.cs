@@ -4,19 +4,20 @@ namespace Content.Features.PlayerStatsModule.Scripts
 {
     public class PlayerCurrencyModel
     {
-        public int Coins { get; private set; }
+        private int _coinsCurrency;
+        public int CoinsCurrency => _coinsCurrency;
         public event Action<int> OnCoinsChanged;
 
         public void AddCoins(int value)
         {
-            Coins += value;
-            OnCoinsChanged?.Invoke(Coins);
+            _coinsCurrency += value;
+            OnCoinsChanged?.Invoke(_coinsCurrency);
         }
 
         public void SpendCoins(int value)
         {
-            Coins = Math.Max(0, Coins - value);
-            OnCoinsChanged?.Invoke(Coins);
+            _coinsCurrency = Math.Max(0, _coinsCurrency - value);
+            OnCoinsChanged?.Invoke(_coinsCurrency);
         }
     }
 }

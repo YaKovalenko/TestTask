@@ -2,13 +2,14 @@ using System.Collections.Generic;
 using System.Linq;
 using Content.Features.StorageModule.Scripts;
 using Core.InputModule;
+using UnityEngine;
 
 namespace Content.Features.PlayerStatsModule.Scripts
 {
     public struct InventoryItemViewData
     {
         public string Name;
-        public UnityEngine.Sprite Icon;
+        public Sprite Icon;
         public int Count;
         public float Weight;
     }
@@ -20,6 +21,7 @@ namespace Content.Features.PlayerStatsModule.Scripts
         private readonly PlayerHealthModel _healthModel;
         private readonly PlayerCurrencyModel _currencyModel;
         private readonly ItemsConfiguration _itemsConfig;
+        
         private IInputListener _inputListener;
 
         public PlayerStatsPresenter(PlayerStatsView view, PlayerInventoryModel inventoryModel,
@@ -39,7 +41,7 @@ namespace Content.Features.PlayerStatsModule.Scripts
 
         private void Subscribe()
         {
-            if (_inventoryModel.Storage is StandardStorage storage)
+            if (_inventoryModel.PlayerStorage is StandardStorage storage)
             {
                 storage.OnItemAdded += OnInventoryChanged;
                 storage.OnItemRemoved += OnInventoryChanged;
@@ -47,7 +49,7 @@ namespace Content.Features.PlayerStatsModule.Scripts
 
             _inputListener.OnHealPerformed += OnPotionUsedHandler;
             _view.OnPotionButtonClicked += OnPotionUsedHandler;
-            _healthModel.OnHPChanged += OnHPChanged;
+            _healthModel.OnHealthChanged += OnHealthChanged;
             _currencyModel.OnCoinsChanged += OnCoinsChanged;
         }
 
@@ -61,7 +63,7 @@ namespace Content.Features.PlayerStatsModule.Scripts
         }
 
         private void OnInventoryChanged(Item obj) => UpdateItems();
-        private void OnHPChanged(float current, float max) => UpdateHP();
+        private void OnHealthChanged(float current, float max) => UpdateHP();
         private void OnCoinsChanged(int coins) => UpdateCoins();
 
         private void UpdateAll()
@@ -73,7 +75,7 @@ namespace Content.Features.PlayerStatsModule.Scripts
 
         private void UpdateItems()
         {
-            var grouped = _inventoryModel.Storage.GetAllItems()
+            var grouped = _inventoryModel.PlayerStorage.GetAllItems()
                 .GroupBy(item => item.Name)
                 .ToDictionary(
                     group => group.Key,
@@ -99,7 +101,7 @@ namespace Content.Features.PlayerStatsModule.Scripts
 
         private void SetInventoryWeight()
         {
-            if (_inventoryModel.Storage is StandardStorage storage)
+            if (_inventoryModel.PlayerStorage is StandardStorage storage)
             {
                 var currentWeight = storage.CurrentWeight;
                 var maxWeight = storage.MaxWeight;
@@ -108,14 +110,14 @@ namespace Content.Features.PlayerStatsModule.Scripts
         }
 
         private void UpdateHP() => 
-            _view.SetHealth(_healthModel.CurrentHP, _healthModel.MaxHP);
+            _view.SetHealth(_healthModel.Health, _healthModel.MaxHealth);
 
         private void UpdateCoins() => 
-            _view.SetCoins(_currencyModel.Coins);
+            _view.SetCoins(_currencyModel.CoinsCurrency);
 
         public void Dispose()
         {
-            if (_inventoryModel.Storage is StandardStorage storage)
+            if (_inventoryModel.PlayerStorage is StandardStorage storage)
             {
                 storage.OnItemAdded -= OnInventoryChanged;
                 storage.OnItemRemoved -= OnInventoryChanged;
@@ -123,7 +125,7 @@ namespace Content.Features.PlayerStatsModule.Scripts
 
             _inputListener.OnHealPerformed -= OnPotionUsedHandler;
             _view.OnPotionButtonClicked -= OnPotionUsedHandler;
-            _healthModel.OnHPChanged -= OnHPChanged;
+            _healthModel.OnHealthChanged -= OnHealthChanged;
             _currencyModel.OnCoinsChanged -= OnCoinsChanged;
         }
     }
