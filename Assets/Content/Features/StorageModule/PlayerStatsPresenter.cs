@@ -22,7 +22,8 @@ namespace Content.Features.StorageModule
         private readonly ItemsConfiguration _itemsConfig;
         private IInputListener _inputListener;
 
-        public PlayerStatsPresenter(PlayerStatsView view, PlayerInventoryModel inventoryModel, PlayerHealthModel healthModel,
+        public PlayerStatsPresenter(PlayerStatsView view, PlayerInventoryModel inventoryModel,
+            PlayerHealthModel healthModel,
             PlayerCurrencyModel currencyModel, ItemsConfiguration itemsConfig, IInputListener inputListener)
         {
             _view = view;
@@ -35,6 +36,7 @@ namespace Content.Features.StorageModule
             Subscribe();
             UpdateAll();
         }
+
         private void Subscribe()
         {
             if (_inventoryModel.Storage is StandardStorage storage)
@@ -105,15 +107,11 @@ namespace Content.Features.StorageModule
             }
         }
 
-        private void UpdateHP()
-        {
+        private void UpdateHP() => 
             _view.SetHealth(_healthModel.CurrentHP, _healthModel.MaxHP);
-        }
 
-        private void UpdateCoins()
-        {
+        private void UpdateCoins() => 
             _view.SetCoins(_currencyModel.Coins);
-        }
 
         public void Dispose()
         {

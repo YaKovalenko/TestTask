@@ -11,6 +11,7 @@ namespace Content.Features.InteractionModule.Scripts
     {
         [SerializeField] 
         private PotionShop _trader;
+        
         private IEntityBehaviourFactory _entityBehaviourFactory;
 
         [Inject]

@@ -7,7 +7,7 @@ namespace Content.Features.StorageModule.Scripts
     public class StandardStorage : IStorage
     {
         private List<Item> _items = new List<Item>();
-        
+
         private float _maxWeight;
 
         public float MaxWeight => _maxWeight;
@@ -16,10 +16,8 @@ namespace Content.Features.StorageModule.Scripts
         public event Action<Item> OnItemAdded;
         public event Action<Item> OnItemRemoved;
 
-        public StandardStorage(float maxWeight)
-        {
+        public StandardStorage(float maxWeight) => 
             _maxWeight = maxWeight;
-        }
 
         public List<Item> GetAllItems() =>
             _items.ToList();
@@ -31,8 +29,8 @@ namespace Content.Features.StorageModule.Scripts
         {
             if (_items.Contains(item))
                 return;
-            
-            if(!CanAdd(item))
+
+            if (!CanAdd(item))
                 return;
 
             _items.Add(item);

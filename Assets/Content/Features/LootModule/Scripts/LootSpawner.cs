@@ -29,7 +29,7 @@ namespace Content.Features.LootModule.Scripts
         {
             foreach (var loot in _lootToSpawn)
             {
-                var value = loot.GetItemsInLoot();
+                var value = loot.GetItemsInLoot;
                 var dropChance = _itemsConfiguration.GetItemConfiguration(value[0]).DropChance;
                 if (_randomService.GetRandomFloatValueFromZeroToOne() <= dropChance)
                 {

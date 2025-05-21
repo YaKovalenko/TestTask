@@ -1,14 +1,14 @@
-﻿using Content.Features.PrefabSpawner;
-using Content.Features.PrefabSpawner.Scripts;
+﻿using Content.Features.PrefabSpawner.Scripts;
 using UnityEngine;
 using Zenject;
 
-namespace Content.Features.GameBootstrapModule.Scripts.ProjectDI {
+namespace Content.Features.GameBootstrapModule.Scripts.ProjectDI
+{
     [CreateAssetMenu(menuName = "Configurations/GameBootstrap/" + nameof(SurfaceSceneContextInstaller),
         fileName = nameof(SurfaceSceneContextInstaller) + "_Default", order = 0)]
-    public class SurfaceSceneContextInstaller : ScriptableObjectInstaller<SurfaceSceneContextInstaller> {
-        public override void InstallBindings() {
+    public class SurfaceSceneContextInstaller : ScriptableObjectInstaller<SurfaceSceneContextInstaller>
+    {
+        public override void InstallBindings() => 
             PrefabSpawnerInstaller.Install(Container);
-        }
     }
 }

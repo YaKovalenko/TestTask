@@ -2,8 +2,10 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-namespace Content.Features.AIModule.Scripts.Entity {
-    public class EntityAnimatorSpeedSetter : MonoBehaviour {
+namespace Content.Features.AIModule.Scripts.Entity
+{
+    public class EntityAnimatorSpeedSetter : MonoBehaviour
+    {
         [SerializeField] private NavMeshAgent _navMeshAgent;
         [SerializeField] private EntityAnimator _entityAnimator;
 

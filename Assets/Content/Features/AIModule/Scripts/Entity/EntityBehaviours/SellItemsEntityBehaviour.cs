@@ -14,10 +14,8 @@ namespace Content.Features.AIModule.Scripts.Entity.EntityBehaviours
         private PlayerCurrencyModel _playerCurrencyModel;
 
         [Inject]
-        public void InjectDependencies(PlayerCurrencyModel playerCurrencyModel)
-        {
+        public void InjectDependencies(PlayerCurrencyModel playerCurrencyModel) => 
             _playerCurrencyModel = playerCurrencyModel;
-        }
 
         public event Action OnBehaviorEnd;
 
@@ -38,9 +36,7 @@ namespace Content.Features.AIModule.Scripts.Entity.EntityBehaviours
                 MoveToTarget();
         }
 
-        public void Stop()
-        {
-        }
+        public void Stop() { }
 
         private void MoveToTarget() =>
             _entityContext.NavMeshAgent.SetDestination(_trader.transform.position);
@@ -55,7 +51,7 @@ namespace Content.Features.AIModule.Scripts.Entity.EntityBehaviours
         private void SellItems()
         {
             var coins = _trader.SellWithoutPotionsFromStorage(_entityContext.Storage);
-            
+
             _playerCurrencyModel.AddCoins(coins);
             StopMoving();
             OnBehaviorEnd?.Invoke();

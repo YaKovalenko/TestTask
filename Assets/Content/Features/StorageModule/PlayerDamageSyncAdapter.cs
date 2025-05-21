@@ -11,7 +11,7 @@ namespace Content.Features.StorageModule
         private PlayerHealthModel _healthModel;
 
         [Inject]
-        public void InjectDependencies(PlayerHealthModel healthModel) => 
+        public void InjectDependencies(PlayerHealthModel healthModel) =>
             _healthModel = healthModel;
 
         private void Awake()
@@ -27,15 +27,15 @@ namespace Content.Features.StorageModule
         {
             if (_healthModel != null)
                 _healthModel.OnHPChanged -= OnHPChanged;
-            
+
             if (_damageable != null)
                 _damageable.OnDamaged -= OnDamaged;
         }
 
-        private void OnHPChanged(float current, float max) => 
+        private void OnHPChanged(float current, float max) =>
             _damageable.SetHealth(current);
 
-        private void OnDamaged(float damage) => 
+        private void OnDamaged(float damage) =>
             _healthModel.Damage(damage);
     }
 }

@@ -12,7 +12,7 @@ namespace Content.Features.LootModule.Scripts
 
         public void CollectLoot(Loot loot, IStorage storage)
         {
-            foreach (ItemType itemType in loot.GetItemsInLoot())
+            foreach (ItemType itemType in loot.GetItemsInLoot)
             {
                 var item = _itemFactory.GetItem(itemType);
                 
@@ -28,7 +28,7 @@ namespace Content.Features.LootModule.Scripts
 
         public bool IsLootCollected(Loot loot, IStorage storage)
         {
-            foreach (ItemType itemType in loot.GetItemsInLoot())
+            foreach (ItemType itemType in loot.GetItemsInLoot)
             {
                 var item = _itemFactory.GetItem(itemType);
 

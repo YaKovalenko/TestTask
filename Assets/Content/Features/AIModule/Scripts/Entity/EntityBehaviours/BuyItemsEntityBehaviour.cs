@@ -57,7 +57,6 @@ namespace Content.Features.AIModule.Scripts.Entity.EntityBehaviours
 
         private void BuyItems()
         {
-            Debug.Log("BuyItems");
             _potionShop.Interact();
             StopMoving();
             OnBehaviorEnd?.Invoke();

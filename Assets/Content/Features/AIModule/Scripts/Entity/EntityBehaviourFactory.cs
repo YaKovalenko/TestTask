@@ -1,7 +1,9 @@
 ﻿using Zenject;
 
-namespace Content.Features.AIModule.Scripts.Entity {
-    public class EntityBehaviourFactory : IEntityBehaviourFactory {
+namespace Content.Features.AIModule.Scripts.Entity
+{
+    public class EntityBehaviourFactory : IEntityBehaviourFactory
+    {
         private readonly DiContainer _container;
 
         public EntityBehaviourFactory(DiContainer container) =>

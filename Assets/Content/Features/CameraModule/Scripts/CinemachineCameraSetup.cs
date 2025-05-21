@@ -3,8 +3,10 @@ using Unity.Cinemachine;
 using UnityEngine;
 using Zenject;
 
-namespace Content.Features.CameraModule.Scripts {
-    public class CinemachineCameraSetup : MonoBehaviour {
+namespace Content.Features.CameraModule.Scripts
+{
+    public class CinemachineCameraSetup : MonoBehaviour
+    {
         [SerializeField] private CinemachineCamera _cinemachineCamera;
         private PlayerTransformModel _playerTransformModel;
 
@@ -12,7 +14,8 @@ namespace Content.Features.CameraModule.Scripts {
         public void InjectDependencies(PlayerTransformModel playerTransformModel) =>
             _playerTransformModel = playerTransformModel;
 
-        private void Start() {
+        private void Start()
+        {
             if (_playerTransformModel.PlayerTransform != null)
                 SwitchTarget(_playerTransformModel.PlayerTransform);
         }

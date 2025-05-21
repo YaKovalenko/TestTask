@@ -1,4 +1,3 @@
-using Content.Features.PrefabSpawner;
 using Content.Features.PrefabSpawner.Scripts;
 using Content.Features.StorageModule.Scripts;
 using Content.Global.Scripts.Generated;
@@ -21,11 +20,9 @@ namespace Content.Features.StorageModule
         private IInputListener _inputListener;
 
         [Inject]
-        public void InjectDependencies(
-            IPrefabsFactory prefabsFactory,
-            PlayerInventoryModel playerInventoryModel,
-            PlayerHealthModel playerHealthModel,
-            PlayerCurrencyModel playerCurrencyModel, ItemsConfiguration itemConfiguration, IInputListener inputListener)
+        public void InjectDependencies(IPrefabsFactory prefabsFactory, PlayerInventoryModel playerInventoryModel,
+            PlayerHealthModel playerHealthModel, PlayerCurrencyModel playerCurrencyModel, ItemsConfiguration itemConfiguration,
+            IInputListener inputListener)
         {
             _prefabsFactory = prefabsFactory;
             _playerInventoryModel = playerInventoryModel;

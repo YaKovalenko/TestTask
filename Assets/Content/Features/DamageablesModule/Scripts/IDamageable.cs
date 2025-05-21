@@ -1,14 +1,15 @@
 using System;
-using Content.Features.InteractionModule;
 using Content.Features.InteractionModule.Scripts;
 using UnityEngine;
 
-namespace Content.Features.DamageablesModule.Scripts {
-    public interface IDamageable {
+namespace Content.Features.DamageablesModule.Scripts
+{
+    public interface IDamageable
+    {
         public Vector3 Position { get; }
         public DamageableType DamageableType { get; }
         public bool IsActive { get; }
-        public AttackInteractable Interactable { get; } 
+        public AttackInteractable Interactable { get; }
 
         public event Action<float> OnDamaged;
         public event Action OnKilled;

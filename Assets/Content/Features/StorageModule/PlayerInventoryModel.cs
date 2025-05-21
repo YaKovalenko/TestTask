@@ -7,19 +7,18 @@ namespace Content.Features.StorageModule
     {
         public IStorage Storage { get; }
 
-        public PlayerInventoryModel(IStorageFactory storageFactory)
-        {
+        public PlayerInventoryModel(IStorageFactory storageFactory) => 
             Storage = storageFactory.GetStorage();
-        }
-        
+
         public bool TryUseHealPotion(out float healAmount)
         {
             var item = Storage.GetAllItems().FirstOrDefault(i => i.ItemType == ItemType.Potion);
             if (item == null)
             {
                 healAmount = 0;
-                return false; 
+                return false;
             }
+
             Storage.RemoveItem(item);
             healAmount = 100;
             return true;

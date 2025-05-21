@@ -20,6 +20,7 @@ namespace Content.Features.StorageModule
             CurrentHP = Math.Max(0, CurrentHP - value);
             OnHPChanged?.Invoke(CurrentHP, MaxHP);
         }
+
         public void Heal(float value)
         {
             CurrentHP = Math.Min(MaxHP, CurrentHP + value);

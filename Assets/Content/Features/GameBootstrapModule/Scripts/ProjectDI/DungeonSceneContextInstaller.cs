@@ -1,14 +1,14 @@
-using Content.Features.PrefabSpawner;
 using Content.Features.PrefabSpawner.Scripts;
 using UnityEngine;
 using Zenject;
 
-namespace Content.Features.GameBootstrapModule.Scripts.ProjectDI {
+namespace Content.Features.GameBootstrapModule.Scripts.ProjectDI
+{
     [CreateAssetMenu(menuName = "Configurations/GameBootstrap/" + nameof(DungeonSceneContextInstaller),
         fileName = nameof(DungeonSceneContextInstaller) + "_Default", order = 0)]
-    public class DungeonSceneContextInstaller : ScriptableObjectInstaller<DungeonSceneContextInstaller> {
-        public override void InstallBindings() {
+    public class DungeonSceneContextInstaller : ScriptableObjectInstaller<DungeonSceneContextInstaller>
+    {
+        public override void InstallBindings() => 
             PrefabSpawnerInstaller.Install(Container);
-        }
     }
 }

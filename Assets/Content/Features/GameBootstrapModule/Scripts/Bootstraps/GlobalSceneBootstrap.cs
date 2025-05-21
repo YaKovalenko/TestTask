@@ -9,10 +9,10 @@ namespace Content.Features.GameBootstrapModule.Scripts.Bootstraps
         private GameFlowStateMachine _gameFlowStateMachine;
 
         [Inject]
-        public void InjectDependencies(GameFlowStateMachine gameFlowStateMachine) => 
+        public void InjectDependencies(GameFlowStateMachine gameFlowStateMachine) =>
             _gameFlowStateMachine = gameFlowStateMachine;
 
-        private void Start() => 
+        private void Start() =>
             _gameFlowStateMachine.Enter<EnterSurfaceFlowState>();
     }
 }

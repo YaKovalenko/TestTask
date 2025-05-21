@@ -1,4 +1,3 @@
-using Content.Features.PrefabSpawner;
 using Content.Features.PrefabSpawner.Scripts;
 using Content.Global.Scripts.Generated;
 using UnityEngine;
@@ -16,6 +15,5 @@ namespace Content.Features.AIModule.Scripts.Entity
 
         private void Start() =>
             _prefabsFactory.Create(Address.Prefabs.Pot, transform.position);
-
     }
 }

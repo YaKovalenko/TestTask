@@ -2,18 +2,24 @@
 using Core.AssetLoaderModule.Core.Scripts;
 using Zenject;
 
-namespace Content.Features.InteractionModule.Scripts {
-    public class InteractionSystemInstaller : Installer<InteractionSystemInstaller> {
-        public override void InstallBindings() {
-            IAddressablesAssetLoaderService addressablesAssetLoaderService = Container.Resolve<IAddressablesAssetLoaderService>();
-            InteractConfiguration interactConfiguration = addressablesAssetLoaderService.LoadAsset<InteractConfiguration>(Address.Configurations.InteractConfiguration);
+namespace Content.Features.InteractionModule.Scripts
+{
+    public class InteractionSystemInstaller : Installer<InteractionSystemInstaller>
+    {
+        public override void InstallBindings()
+        {
+            IAddressablesAssetLoaderService addressablesAssetLoaderService =
+                Container.Resolve<IAddressablesAssetLoaderService>();
+            InteractConfiguration interactConfiguration =
+                addressablesAssetLoaderService.LoadAsset<InteractConfiguration>(Address.Configurations
+                    .InteractConfiguration);
 
             Container.Bind<InteractConfiguration>()
-                     .FromInstance(interactConfiguration)
-                     .AsSingle();
-            
+                .FromInstance(interactConfiguration)
+                .AsSingle();
+
             Container.BindInterfacesTo<InteractRaycastSystem>()
-                     .AsSingle();
+                .AsSingle();
         }
     }
 }

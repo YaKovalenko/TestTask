@@ -32,8 +32,8 @@ namespace Content.Features.AIModule.Scripts.Entity
             playerPrefab.transform.position = transform.position;
 
             var monoEntity = playerPrefab.GetComponent<MonoEntity>();
-            
-            if (monoEntity != null) 
+
+            if (monoEntity != null)
                 monoEntity.EntityContext.Storage = _playerInventoryModel.Storage;
 
             var playerEntity = playerPrefab.GetComponent<IEntity>();
