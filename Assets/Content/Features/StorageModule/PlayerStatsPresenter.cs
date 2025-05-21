@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Content.Features.StorageModule.Scripts;
+using Core.InputModule;
 
 namespace Content.Features.StorageModule
 {
@@ -19,15 +20,17 @@ namespace Content.Features.StorageModule
         private readonly PlayerHealthModel _healthModel;
         private readonly PlayerCurrencyModel _currencyModel;
         private readonly ItemsConfiguration _itemsConfig;
+        private IInputListener _inputListener;
 
         public PlayerStatsPresenter(PlayerStatsView view, PlayerInventoryModel inventoryModel, PlayerHealthModel healthModel,
-            PlayerCurrencyModel currencyModel, ItemsConfiguration itemsConfig)
+            PlayerCurrencyModel currencyModel, ItemsConfiguration itemsConfig, IInputListener inputListener)
         {
             _view = view;
             _inventoryModel = inventoryModel;
             _healthModel = healthModel;
             _currencyModel = currencyModel;
             _itemsConfig = itemsConfig;
+            _inputListener = inputListener;
 
             Subscribe();
             UpdateAll();
@@ -40,6 +43,7 @@ namespace Content.Features.StorageModule
                 storage.OnItemRemoved += OnInventoryChanged;
             }
 
+            _inputListener.OnHealPerformed += OnPotionUsedHandler;
             _view.OnPotionButtonClicked += OnPotionUsedHandler;
             _healthModel.OnHPChanged += OnHPChanged;
             _currencyModel.OnCoinsChanged += OnCoinsChanged;
@@ -119,6 +123,7 @@ namespace Content.Features.StorageModule
                 storage.OnItemRemoved -= OnInventoryChanged;
             }
 
+            _inputListener.OnHealPerformed -= OnPotionUsedHandler;
             _view.OnPotionButtonClicked -= OnPotionUsedHandler;
             _healthModel.OnHPChanged -= OnHPChanged;
             _currencyModel.OnCoinsChanged -= OnCoinsChanged;

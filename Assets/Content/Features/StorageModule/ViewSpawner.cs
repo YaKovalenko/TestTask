@@ -1,5 +1,6 @@
 using Content.Features.PrefabSpawner;
 using Content.Features.StorageModule.Scripts;
+using Core.InputModule;
 using Global.Scripts.Generated;
 using UnityEngine;
 using Zenject;
@@ -16,19 +17,21 @@ namespace Content.Features.StorageModule
         private PlayerStatsPresenter _playerStatsPresenter;
         private GameObject _playerStatsView;
         private ItemsConfiguration _itemConfiguration;
+        private IInputListener _inputListener;
 
         [Inject]
         public void InjectDependencies(
             IPrefabsFactory prefabsFactory,
             PlayerInventoryModel playerInventoryModel,
             PlayerHealthModel playerHealthModel,
-            PlayerCurrencyModel playerCurrencyModel, ItemsConfiguration itemConfiguration)
+            PlayerCurrencyModel playerCurrencyModel, ItemsConfiguration itemConfiguration, IInputListener inputListener)
         {
             _prefabsFactory = prefabsFactory;
             _playerInventoryModel = playerInventoryModel;
             _playerHealthModel = playerHealthModel;
             _playerCurrencyModel = playerCurrencyModel;
             _itemConfiguration = itemConfiguration;
+            _inputListener = inputListener;
         }
 
         private void Start()
@@ -45,7 +48,7 @@ namespace Content.Features.StorageModule
                 _playerInventoryModel,
                 _playerHealthModel,
                 _playerCurrencyModel,
-                _itemConfiguration
+                _itemConfiguration, _inputListener
             );
         }
 
