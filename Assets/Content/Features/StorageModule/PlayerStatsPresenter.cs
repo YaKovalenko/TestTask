@@ -40,8 +40,18 @@ namespace Content.Features.StorageModule
                 storage.OnItemRemoved += OnInventoryChanged;
             }
 
+            _view.OnPotionButtonClicked += OnPotionUsedHandler;
             _healthModel.OnHPChanged += OnHPChanged;
             _currencyModel.OnCoinsChanged += OnCoinsChanged;
+        }
+
+        private void OnPotionUsedHandler()
+        {
+            if (_inventoryModel.TryUseHealPotion(out float healAmount))
+            {
+                _healthModel.Heal(healAmount);
+                UpdateItems();
+            }
         }
 
         private void OnInventoryChanged(Item obj) => UpdateItems();
@@ -109,6 +119,7 @@ namespace Content.Features.StorageModule
                 storage.OnItemRemoved -= OnInventoryChanged;
             }
 
+            _view.OnPotionButtonClicked -= OnPotionUsedHandler;
             _healthModel.OnHPChanged -= OnHPChanged;
             _currencyModel.OnCoinsChanged -= OnCoinsChanged;
         }

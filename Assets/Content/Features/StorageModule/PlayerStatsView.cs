@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
@@ -16,6 +18,26 @@ namespace Content.Features.StorageModule
         [SerializeField] private InventoryItemView _itemPrefab;
 
         private readonly List<InventoryItemView> _activeItems = new();
+        
+        [SerializeField] private Button _healPotionButton;
+        
+        public event Action OnPotionButtonClicked;
+
+
+        private void Awake()
+        {
+            _healPotionButton.onClick.AddListener(OnPotionHealHandler);
+        }
+        
+        private void OnDestroy()
+        {
+            _healPotionButton.onClick.RemoveListener(OnPotionHealHandler);
+        }
+
+        private void OnPotionHealHandler()
+        {
+            OnPotionButtonClicked?.Invoke();
+        }
 
         public void SetInventoryItems(List<InventoryItemViewData> items)
         {
