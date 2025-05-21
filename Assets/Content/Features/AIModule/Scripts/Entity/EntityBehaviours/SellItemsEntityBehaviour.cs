@@ -24,7 +24,7 @@ namespace Content.Features.AIModule.Scripts.Entity.EntityBehaviours
         public void InitContext(EntityContext entityContext) =>
             _entityContext = entityContext;
 
-        public void SetTrader(Trader trader) =>
+        public void SetSeller(Trader trader) =>
             _trader = trader;
 
         public void Start() =>
@@ -56,7 +56,6 @@ namespace Content.Features.AIModule.Scripts.Entity.EntityBehaviours
         {
             var coins = _trader.SellWithoutPotionsFromStorage(_entityContext.Storage);
             
-            //var coins = _trader.SellAllItemsFromStorage(_entityContext.Storage);
             _playerCurrencyModel.AddCoins(coins);
             StopMoving();
             OnBehaviorEnd?.Invoke();

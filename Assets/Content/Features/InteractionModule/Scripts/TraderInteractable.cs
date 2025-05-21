@@ -16,7 +16,7 @@ namespace Content.Features.InteractionModule {
 
         public void Interact(IEntity entity) {
             SellItemsEntityBehaviour sellItemsEntityBehaviour = _entityBehaviourFactory.GetEntityBehaviour<SellItemsEntityBehaviour>();
-            sellItemsEntityBehaviour.SetTrader(trader);
+            sellItemsEntityBehaviour.SetSeller(trader);
             entity.SetBehaviour(sellItemsEntityBehaviour);
         }
     }

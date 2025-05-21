@@ -25,6 +25,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 616fdaa7dbff40e4f91c695be15f9f4f
+    m_Address: Pot
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 87edaa8f20903734c8c21f7bf0563569
     m_Address: Standard_Enemy
     m_ReadOnly: 0

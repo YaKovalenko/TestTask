@@ -13,11 +13,12 @@ namespace Global.Scripts.Generated {
             "DungeonScene",
             "Player",
             "Potion",
+            "Pot",
             "Standard_Enemy",
             "Book",
             "PlayerCamera",
-            "Seller",
             "PlayerStatsView",
+            "Seller",
         }; 
         public static class Configurations { 
             public const System.String InteractConfiguration = "InteractConfiguration"; 
@@ -48,19 +49,21 @@ namespace Global.Scripts.Generated {
         public static class Prefabs { 
             public const System.String Player = "Player"; 
             public const System.String Potion = "Potion"; 
+            public const System.String Pot = "Pot"; 
             public const System.String Standard_Enemy = "Standard_Enemy"; 
             public const System.String Book = "Book"; 
             public const System.String PlayerCamera = "PlayerCamera"; 
-            public const System.String Seller = "Seller"; 
             public const System.String PlayerStatsView = "PlayerStatsView"; 
+            public const System.String Seller = "Seller"; 
             public static List<string> AllKeys = new() {
                 "Player",
                 "Potion",
+                "Pot",
                 "Standard_Enemy",
                 "Book",
                 "PlayerCamera",
-                "Seller",
                 "PlayerStatsView",
+                "Seller",
             }; 
         } 
 
