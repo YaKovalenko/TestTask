@@ -4,11 +4,13 @@ using Content.Features.StorageModule;
 using UnityEngine;
 using Zenject;
 
-namespace Content.Features.AIModule.Scripts.Entity.EntityBehaviours {
-    public class SellItemsEntityBehaviour : IEntityBehaviour {
+namespace Content.Features.AIModule.Scripts.Entity.EntityBehaviours
+{
+    public class SellItemsEntityBehaviour : IEntityBehaviour
+    {
         private EntityContext _entityContext;
         private Trader _trader;
-        
+
         private PlayerCurrencyModel _playerCurrencyModel;
 
         [Inject]
@@ -16,25 +18,29 @@ namespace Content.Features.AIModule.Scripts.Entity.EntityBehaviours {
         {
             _playerCurrencyModel = playerCurrencyModel;
         }
-        
+
         public event Action OnBehaviorEnd;
+
         public void InitContext(EntityContext entityContext) =>
             _entityContext = entityContext;
-        
+
         public void SetTrader(Trader trader) =>
             _trader = trader;
 
         public void Start() =>
             _entityContext.NavMeshAgent.speed = _entityContext.EntityData.Speed;
 
-        public void Process() {
-            if(IsNearTheTarget())
+        public void Process()
+        {
+            if (IsNearTheTarget())
                 SellItems();
             else
                 MoveToTarget();
         }
 
-        public void Stop() { }
+        public void Stop()
+        {
+        }
 
         private void MoveToTarget() =>
             _entityContext.NavMeshAgent.SetDestination(_trader.transform.position);
@@ -43,10 +49,14 @@ namespace Content.Features.AIModule.Scripts.Entity.EntityBehaviours {
             _entityContext.NavMeshAgent.ResetPath();
 
         private bool IsNearTheTarget() =>
-            Vector3.Distance(_entityContext.EntityDamageable.Position, _trader.transform.position) <= _entityContext.EntityData.InteractDistance;
+            Vector3.Distance(_entityContext.EntityDamageable.Position, _trader.transform.position) <=
+            _entityContext.EntityData.InteractDistance;
 
-        private void SellItems() {
-            var coins = _trader.SellAllItemsFromStorage(_entityContext.Storage);
+        private void SellItems()
+        {
+            var coins = _trader.SellWithoutPotionsFromStorage(_entityContext.Storage);
+            
+            //var coins = _trader.SellAllItemsFromStorage(_entityContext.Storage);
             _playerCurrencyModel.AddCoins(coins);
             StopMoving();
             OnBehaviorEnd?.Invoke();

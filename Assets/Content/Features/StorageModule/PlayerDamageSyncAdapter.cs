@@ -5,7 +5,7 @@ using Zenject;
 namespace Content.Features.StorageModule
 {
     [RequireComponent(typeof(MonoDamageable))]
-    public class PlayerDamageSyncAdapter: MonoBehaviour
+    public class PlayerDamageSyncAdapter : MonoBehaviour
     {
         private MonoDamageable _damageable;
         private PlayerHealthModel _healthModel;
@@ -27,6 +27,7 @@ namespace Content.Features.StorageModule
         {
             if (_healthModel != null)
                 _healthModel.OnHPChanged -= OnHPChanged;
+            
             if (_damageable != null)
                 _damageable.OnDamaged -= OnDamaged;
         }

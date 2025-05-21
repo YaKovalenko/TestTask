@@ -21,6 +21,21 @@ namespace Content.Features.ShopModule.Scripts
             Debug.Log("Recieved " + sumOfMoney);
             return sumOfMoney;
         }
+        
+        public int SellWithoutPotionsFromStorage(IStorage storage)
+        {
+            int sumOfMoney = 0;
+
+            var items = storage.GetAllItems().FindAll(x=>x.ItemType != ItemType.Potion);
+
+            foreach (int price in items.Select(item => item.Price))
+                sumOfMoney += price;
+
+            storage.RemoveItems(items);
+
+            Debug.Log("Recieved " + sumOfMoney);
+            return sumOfMoney;
+        }
 
         public int SellItemFromStorage(Item item, IStorage storage)
         {
