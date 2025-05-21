@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e302f03122e49fda9b49ac1bbe5e7ff, type: 3}
   m_Name: GlobalSceneContextInstaller_Default
   m_EditorClassIdentifier: 
-  _gamePrefabsConfiguration: {fileID: 11400000, guid: f45befbcba5d51a43b40469aa17690c5, type: 2}
+  _seed: 0
