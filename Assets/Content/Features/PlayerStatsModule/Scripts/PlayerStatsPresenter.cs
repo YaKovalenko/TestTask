@@ -35,17 +35,14 @@ namespace Content.Features.PlayerStatsModule.Scripts
             _itemsConfig = itemsConfig;
             _inputListener = inputListener;
 
-            Subscribe();
-            UpdateAll();
+            SubscribeOnEvents();
+            UpdateStatsView();
         }
 
-        private void Subscribe()
+        private void SubscribeOnEvents()
         {
-            if (_inventoryModel.PlayerStorage is StandardStorage storage)
-            {
-                storage.OnItemAdded += OnInventoryChanged;
-                storage.OnItemRemoved += OnInventoryChanged;
-            }
+            _inventoryModel.PlayerStorage.OnItemAdded += OnInventoryChanged;
+            _inventoryModel.PlayerStorage.OnItemRemoved += OnInventoryChanged;
 
             _inputListener.OnHealPerformed += OnPotionUsedHandler;
             _view.OnPotionButtonClicked += OnPotionUsedHandler;
@@ -53,29 +50,45 @@ namespace Content.Features.PlayerStatsModule.Scripts
             _currencyModel.OnCoinsChanged += OnCoinsChanged;
         }
 
+        public void UnsubscribeFromEvents()
+        {
+            _inventoryModel.PlayerStorage.OnItemAdded -= OnInventoryChanged;
+            _inventoryModel.PlayerStorage.OnItemRemoved -= OnInventoryChanged;
+
+            _inputListener.OnHealPerformed -= OnPotionUsedHandler;
+            _view.OnPotionButtonClicked -= OnPotionUsedHandler;
+            _healthModel.OnHealthChanged -= OnHealthChanged;
+            _currencyModel.OnCoinsChanged -= OnCoinsChanged;
+        }
+
         private void OnPotionUsedHandler()
         {
             if (_inventoryModel.TryUseHealPotion(out float healAmount))
             {
                 _healthModel.Heal(healAmount);
-                UpdateItems();
+                UpdateItemsView();
             }
         }
 
-        private void OnInventoryChanged(Item obj) => UpdateItems();
-        private void OnHealthChanged(float current, float max) => UpdateHP();
-        private void OnCoinsChanged(int coins) => UpdateCoins();
+        private void OnInventoryChanged(Item item) => 
+            UpdateItemsView();
 
-        private void UpdateAll()
+        private void OnHealthChanged(float currentHealth, float maxHealth) 
+            => UpdateHealthView();
+
+        private void OnCoinsChanged(int coins) 
+            => UpdateCoinsView();
+
+        private void UpdateStatsView()
         {
-            UpdateItems();
-            UpdateHP();
-            UpdateCoins();
+            UpdateItemsView();
+            UpdateHealthView();
+            UpdateCoinsView();
         }
 
-        private void UpdateItems()
+        private void UpdateItemsView()
         {
-            var grouped = _inventoryModel.PlayerStorage.GetAllItems()
+            var inventory = _inventoryModel.PlayerStorage.GetAllItems()
                 .GroupBy(item => item.Name)
                 .ToDictionary(
                     group => group.Key,
@@ -83,14 +96,14 @@ namespace Content.Features.PlayerStatsModule.Scripts
                 );
 
             var viewData = new List<InventoryItemViewData>();
-            foreach (var kvp in grouped)
+            foreach (var item in inventory)
             {
-                var config = _itemsConfig.GetItemConfiguration(kvp.Key);
+                var config = _itemsConfig.GetItemConfiguration(item.Key);
                 viewData.Add(new InventoryItemViewData
                 {
                     Icon = config.Icon,
-                    Count = kvp.Value,
-                    Name = kvp.Key,
+                    Count = item.Value,
+                    Name = item.Key,
                     Weight = config.Weight,
                 });
             }
@@ -99,34 +112,13 @@ namespace Content.Features.PlayerStatsModule.Scripts
             SetInventoryWeight();
         }
 
-        private void SetInventoryWeight()
-        {
-            if (_inventoryModel.PlayerStorage is StandardStorage storage)
-            {
-                var currentWeight = storage.CurrentWeight;
-                var maxWeight = storage.MaxWeight;
-                _view.SetInventoryWeight(currentWeight, maxWeight);
-            }
-        }
+        private void SetInventoryWeight() => 
+            _view.SetInventoryWeight(_inventoryModel.PlayerStorage.CurrentWeight, _inventoryModel.PlayerStorage.MaxWeight);
 
-        private void UpdateHP() => 
+        private void UpdateHealthView() => 
             _view.SetHealth(_healthModel.Health, _healthModel.MaxHealth);
 
-        private void UpdateCoins() => 
+        private void UpdateCoinsView() => 
             _view.SetCoins(_currencyModel.CoinsCurrency);
-
-        public void Dispose()
-        {
-            if (_inventoryModel.PlayerStorage is StandardStorage storage)
-            {
-                storage.OnItemAdded -= OnInventoryChanged;
-                storage.OnItemRemoved -= OnInventoryChanged;
-            }
-
-            _inputListener.OnHealPerformed -= OnPotionUsedHandler;
-            _view.OnPotionButtonClicked -= OnPotionUsedHandler;
-            _healthModel.OnHealthChanged -= OnHealthChanged;
-            _currencyModel.OnCoinsChanged -= OnCoinsChanged;
-        }
     }
 }

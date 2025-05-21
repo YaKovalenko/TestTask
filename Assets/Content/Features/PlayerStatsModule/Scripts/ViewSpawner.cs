@@ -46,6 +46,6 @@ namespace Content.Features.PlayerStatsModule.Scripts
         }
 
         private void OnDestroy() => 
-            _playerStatsPresenter.Dispose();
+            _playerStatsPresenter.UnsubscribeFromEvents();
     }
 }
