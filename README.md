@@ -1,4 +1,4 @@
-# RSG_TestTask_YaKovalenko
+# TestTask
 
 Controls Manual:
 
