@@ -7,11 +7,15 @@ namespace Core.InputModule {
     public class InputListener : IInputListener, IInitializable, IDisposable {
         private const string PLAYER_ACTION_MAP = "Player";
         private const string INTERACTION_ACTION = "Interaction";
+        private const string HEAL_ACTION = "Heal";
         private readonly InputActionAsset _inputActions;
         private InputAction _interactionAction;
+        private InputAction _healAction;
         public event Action<Vector2> OnInteractionPerformed;
         public event Action<Vector2> OnInteractionStarted;
         public event Action<Vector2> OnInteractionCanceled;
+        
+        public event Action OnHealPerformed;
 
         public InputListener(InputActionAsset inputActionAsset) =>
             _inputActions = inputActionAsset;
@@ -22,6 +26,10 @@ namespace Core.InputModule {
             _interactionAction.performed += OnInteraction;
             _interactionAction.started += OnInteraction;
             _interactionAction.canceled += OnInteraction;
+            
+            _healAction = _inputActions.FindActionMap(PLAYER_ACTION_MAP).FindAction(HEAL_ACTION);
+            if (_healAction != null)
+                _healAction.performed += OnHeal;
         }
 
         public void Dispose() {
@@ -40,6 +48,11 @@ namespace Core.InputModule {
 
             if (context.canceled)
                 OnInteractionCanceled?.Invoke(Mouse.current.position.ReadValue());
+        }
+        
+        public void OnHeal(InputAction.CallbackContext context) {
+            if (context.performed)
+                OnHealPerformed?.Invoke();
         }
 
         public void OnNavigate(InputAction.CallbackContext context) {

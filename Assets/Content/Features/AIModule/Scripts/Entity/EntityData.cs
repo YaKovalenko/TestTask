@@ -1,8 +1,10 @@
 ﻿using System;
 
-namespace Content.Features.AIModule.Scripts.Entity {
+namespace Content.Features.AIModule.Scripts.Entity
+{
     [Serializable]
-    public class EntityData {
+    public class EntityData
+    {
         public EntityType EntityType;
         public float StartHealth;
         public float Damage;

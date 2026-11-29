@@ -1,6 +1,8 @@
-﻿namespace Content.Features.StorageModule.Scripts {
-    public class StorageFactory : IStorageFactory {
+﻿namespace Content.Features.StorageModule.Scripts
+{
+    public class StorageFactory : IStorageFactory
+    {
         public IStorage GetStorage() =>
-            new StandardStorage();
+            new StandardStorage(10f);
     }
 }

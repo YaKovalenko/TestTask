@@ -1,5 +1,7 @@
-﻿namespace Content.Features.StorageModule.Scripts {
-    public interface IStorageFactory {
+﻿namespace Content.Features.StorageModule.Scripts
+{
+    public interface IStorageFactory
+    {
         public IStorage GetStorage();
     }
 }

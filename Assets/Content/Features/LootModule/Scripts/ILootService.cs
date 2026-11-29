@@ -1,7 +1,10 @@
 ﻿using Content.Features.StorageModule.Scripts;
 
-namespace Content.Features.LootModule.Scripts {
-    public interface ILootService {
+namespace Content.Features.LootModule.Scripts
+{
+    public interface ILootService
+    {
         void CollectLoot(Loot loot, IStorage storage);
+        bool IsLootCollected(Loot loot, IStorage storage);
     }
 }

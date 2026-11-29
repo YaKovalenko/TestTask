@@ -1,6 +1,6 @@
-﻿using Core.CustomCodeGeneratorModule.Scripts.Editor.Core;
+﻿using Content.Global.Scripts.Generated;
+using Core.CustomCodeGeneratorModule.Scripts.Editor.Core;
 using Core.SourceGeneratorModule.Scripts.Tools;
-using Global.Scripts.Generated;
 
 namespace Core.SourceGeneratorModule.Scripts.Generators {
     [Generator]

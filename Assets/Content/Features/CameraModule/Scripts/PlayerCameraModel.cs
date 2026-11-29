@@ -1,18 +1,23 @@
 ﻿using System;
 using UnityEngine;
 
-namespace Content.Features.CameraModule {
-    public class PlayerCameraModel {
+namespace Content.Features.CameraModule.Scripts
+{
+    public class PlayerCameraModel
+    {
         private Camera _currentCamera;
-        
-        public Camera CurrentCamera {
+
+        public Camera CurrentCamera
+        {
             get =>
                 _currentCamera;
-            set {
+            set
+            {
                 OnPlayerCameraChanged?.Invoke(value);
                 _currentCamera = value;
             }
         }
+
         public event Action<Camera> OnPlayerCameraChanged;
     }
 }

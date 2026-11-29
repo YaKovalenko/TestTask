@@ -58,7 +58,12 @@ namespace Content.Features.AIModule.Scripts.Entity.EntityBehaviours {
             StopMoving();
         }
 
-        private void OnAttackTriggered() =>
+        private void OnAttackTriggered()
+        {
+            if (_targetDamageable == _entityContext.EntityDamageable)
+                return;
+            
             _targetDamageable.Damage(_entityContext.EntityData.Damage);
+        }
     }
 }

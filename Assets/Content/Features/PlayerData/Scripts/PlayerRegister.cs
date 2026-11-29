@@ -1,8 +1,10 @@
 using UnityEngine;
 using Zenject;
 
-namespace Content.Features.PlayerData.Scripts {
-    public class PlayerRegister : MonoBehaviour {
+namespace Content.Features.PlayerData.Scripts
+{
+    public class PlayerRegister : MonoBehaviour
+    {
         private PlayerTransformModel _playerTransformModel;
 
         [Inject]

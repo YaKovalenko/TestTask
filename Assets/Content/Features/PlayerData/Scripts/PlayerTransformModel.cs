@@ -1,45 +1,56 @@
 ﻿using System;
 using UnityEngine;
 
-namespace Content.Features.PlayerData.Scripts {
-    public class PlayerTransformModel {
+namespace Content.Features.PlayerData.Scripts
+{
+    public class PlayerTransformModel
+    {
         private Transform _playerTransform;
-        public Transform PlayerTransform {
+
+        public Transform PlayerTransform
+        {
             get =>
                 _playerTransform;
-            set {
+            set
+            {
                 OnPlayerTransformChanged?.Invoke(value);
                 _playerTransform = value;
             }
         }
-        
-        public Vector3 Position {
+
+        public Vector3 Position
+        {
             get =>
                 _playerTransform.position;
-            set {
+            set
+            {
                 if (_playerTransform != null)
                     _playerTransform.position = value;
             }
         }
-        
-        public Quaternion Rotation {
+
+        public Quaternion Rotation
+        {
             get =>
                 _playerTransform.rotation;
-            set {
+            set
+            {
                 if (_playerTransform != null)
                     _playerTransform.rotation = value;
             }
         }
-        
-        public Vector3 Scale {
+
+        public Vector3 Scale
+        {
             get =>
                 _playerTransform.localScale;
-            set {
+            set
+            {
                 if (_playerTransform != null)
                     _playerTransform.localScale = value;
             }
         }
-        
+
         public event Action<Transform> OnPlayerTransformChanged;
     }
 }

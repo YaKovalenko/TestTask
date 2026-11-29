@@ -2,8 +2,10 @@
 using Content.Features.GameFlowStateMachineModule.Scripts;
 using UnityEngine;
 
-namespace Content.Features.AIModule.Scripts.Entity.EntityBehaviours {
-    public class MoveToSurfaceEntityBehaviour : IEntityBehaviour {
+namespace Content.Features.AIModule.Scripts.Entity.EntityBehaviours
+{
+    public class MoveToSurfaceEntityBehaviour : IEntityBehaviour
+    {
         private EntityContext _entityContext;
         private Vector3 _teleportPosition;
         private GameFlowStateMachine _gameFlowStateMachine;
@@ -19,11 +21,11 @@ namespace Content.Features.AIModule.Scripts.Entity.EntityBehaviours {
         public void SetTelepotPosition(Vector3 teleportPosition) =>
             _teleportPosition = teleportPosition;
 
-        public void Start() {
+        public void Start() => 
             _entityContext.NavMeshAgent.speed = _entityContext.EntityData.Speed;
-        }
 
-        public void Process() {
+        public void Process()
+        {
             if (IsNearTheTarget())
                 TeleportToSurface();
             else
@@ -39,9 +41,11 @@ namespace Content.Features.AIModule.Scripts.Entity.EntityBehaviours {
             _entityContext.NavMeshAgent.ResetPath();
 
         private bool IsNearTheTarget() =>
-            Vector3.Distance(_entityContext.EntityDamageable.Position, _teleportPosition) <= _entityContext.EntityData.InteractDistance;
+            Vector3.Distance(_entityContext.EntityDamageable.Position, _teleportPosition) <=
+            _entityContext.EntityData.InteractDistance;
 
-        private void TeleportToSurface() {
+        private void TeleportToSurface()
+        {
             _gameFlowStateMachine.Enter<EnterSurfaceFlowState>();
             StopMoving();
             OnBehaviorEnd?.Invoke();
